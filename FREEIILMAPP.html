@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free IILM</title>
+<meta name="claude:search" content="Free IILM is a mobile-style study notes app for Classes 9 to 12. It has a login screen, subject and chapter lists, settings for switching class, and a dark blue design.">
+<style>
+:root{color-scheme:dark;--bg:#143564;--bg2:#0f2c5c;--splash:#0c2a5e;--yellow:#fdd835;--dark:#0f1f2e;--link:#5bb8f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+html,body{height:100%;background:#0a1e3f;color:#fff}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;overflow:hidden;background:var(--bg)}
+.screen{position:absolute;inset:0;display:none;overflow-y:auto;padding:18px 16px 28px}
+.screen.on{display:block}
+#splash{background:var(--splash);display:none;align-items:center;justify-content:center;flex-direction:column;padding:0}
+#splash.on{display:flex}
+.logo{width:96px;height:96px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #0006}
+#splash h1{margin-top:22px;font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:4px;font-size:22px}
+#home{background:linear-gradient(#17396a,#143564)}
+.top{display:flex;justify-content:space-between}
+.ver{font-size:15px;text-decoration:underline;margin-bottom:12px}
+.name{font-size:36px;font-weight:700;line-height:1.1}
+.cls{font-size:22px;font-style:italic;margin-top:20px}
+.btns{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.row{display:flex;gap:10px;align-items:center}
+.round{width:46px;height:46px;border-radius:50%;background:var(--dark);border:0;display:flex;align-items:center;justify-content:center}
+.pill{border:0;border-radius:12px;padding:0 14px;height:46px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:6px;color:#fff;background:var(--dark)}
+.pill.y{background:var(--yellow);color:#111;height:44px}
+.card{display:block;width:100%;border:0;text-align:left;border-radius:16px;padding:0 24px;margin-top:20px;color:#fff;cursor:pointer}
+.card h2{font-size:30px;font-weight:700}
+.card p{font-size:19px;margin-top:10px}
+.c1{background:linear-gradient(#fdd835,#fbd02f);height:168px;display:flex;flex-direction:column;justify-content:center;margin-top:24px}
+.c2{background:linear-gradient(90deg,#2c34b0,#1789d0);height:170px;display:flex;flex-direction:column;justify-content:center}
+.c2 h2{font-size:28px}
+.links{display:grid;grid-template-columns:1fr 1fr;row-gap:22px;margin:26px 6px 22px;font-size:21px}
+.links a{display:flex;align-items:center;gap:4px;color:#fff;cursor:pointer}
+.links a:nth-child(even){justify-self:end}
+.notif{border:2px solid #fff;border-radius:14px;padding:16px 18px;height:120px;overflow:hidden;font-style:italic;font-size:21px;line-height:1.3}
+.notif b{display:block;font-size:24px;margin-bottom:10px}
+.back{background:none;border:0;color:#b9c6dd;padding:6px;margin-left:-4px}
+.sub{background:var(--bg2)}
+.bar{margin:-18px -16px 0;padding:18px 20px;height:52px;background:rgba(255,255,255,.08)}
+h1.t{font-size:44px;font-weight:700;margin:40px 0 22px}
+.credits{display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700;margin-top:26px}
+.ad{margin-top:14px;display:inline-flex;align-items:center;gap:12px;border:2px solid #6b7fa3;background:#14274a;border-radius:14px;padding:8px 16px 8px 14px;font-size:20px;color:#fff}
+.ad i{width:36px;height:36px;border-radius:50%;background:#0b1626;display:block}
+.dl{display:flex;justify-content:space-between;align-items:center;margin-top:34px}
+.dl h2{font-size:38px;font-weight:700}
+.x{background:none;border:0;color:#fff;font-size:34px}
+#settings{background:#1a3a66}
+.lbl{color:#74b5f5;font-size:30px;font-weight:700;margin-top:48px}
+.cur{color:#d3c7f5;font-size:32px;font-style:italic;margin-top:34px}
+.chg{font-size:30px;font-weight:700;margin-top:48px}
+.radios{display:flex;gap:18px;margin-top:34px;font-size:24px}
+.radios label{display:flex;align-items:center;gap:8px;color:#e6e9f0}
+.radios input{appearance:none;width:30px;height:30px;border-radius:50%;border:3px solid #9a9ea7;margin:0}
+.radios input:checked{border-color:#1de9c0;background:radial-gradient(#1de9c0 45%,transparent 50%)}
+.upd{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:80%;height:64px;border-radius:32px;border:0;background:linear-gradient(90deg,#122028,#2a4a50);color:#fff;font-size:26px;font-weight:700;box-shadow:0 6px 16px #0006}
+#study{background:#233a6e}
+#study h1.t{margin:50px 0 18px}
+.sub-card{display:flex;align-items:center;width:100%;height:84px;background:#fff;color:#000;border:0;border-radius:18px;padding:0 34px;margin-bottom:18px;font-size:26px;box-shadow:0 4px 10px #0004;text-align:left}
+#math,#physics,#gen{background:linear-gradient(#2a4a7a,#1c3d6e 40%,#1f3a6c)}
+#math .bar,#physics .bar,#gen .bar{background:linear-gradient(90deg,#1d3f8f,#1c4cb0)}
+#math h1.t,#physics h1.t,#gen h1.t{font-size:34px;line-height:1.2;margin:34px 0 22px}
+h1.lt{font-weight:400!important}
+.unit{display:flex;align-items:center;width:100%;min-height:84px;background:#fff;color:#000;border:0;border-radius:18px;padding:16px 30px;margin-bottom:18px;font-size:25px;line-height:1.3;box-shadow:0 4px 10px #0004;text-align:left}
+#unit{background:linear-gradient(#2a4a7a,#1c3d6e 40%,#1f3a6c);color:#fff}
+#unit .gbar{margin:-18px -16px 0;height:52px;padding:11px 16px;background:linear-gradient(90deg,#1d3f8f,#1c4cb0)}
+#unit .gbar .back{color:#b9c6dd}
+#unit h1.ut{font-size:32px;font-weight:400;line-height:1.25;margin:26px 0 18px;color:#fff}
+.ex{display:flex;align-items:center;width:100%;height:70px;background:#fff;color:#000;border:0;border-radius:12px;padding:0 30px;margin-bottom:16px;font-size:20px;box-shadow:0 2px 5px #0003;text-align:left}
+
+/* Class 11 Chemistry only: dark-blue website-style chapter screens */
+#gen.chemistry11,#unit.chemistry11,#gen.computer11,#unit.computer11,#gen.biology11,#unit.biology11,#gen.islamiat11,#unit.islamiat11,#gen.ttq11,#unit.ttq11{background:linear-gradient(180deg,#102b55,#071a38);color:#fff}
+#gen.chemistry11 .bar,#unit.chemistry11 .gbar,#gen.computer11 .bar,#unit.computer11 .gbar,#gen.biology11 .bar,#unit.biology11 .gbar,#gen.islamiat11 .bar,#unit.islamiat11 .gbar,#gen.ttq11 .bar,#unit.ttq11 .gbar{background:linear-gradient(90deg,#123b78,#0756a8)}
+.pp{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.65);padding:18px}
+.pp.on{display:flex}
+.ppbox{width:100%;max-height:86%;display:flex;flex-direction:column;background:#14274a;color:#fff;border:2px solid #6b7fa3;border-radius:18px;overflow:hidden}
+.pph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#1c4cb0;font-size:21px;font-weight:700}
+.pph button{background:none;border:0;color:#fff;font-size:30px;line-height:1}
+.ppb{overflow-y:auto;padding:16px 18px 22px;font-size:15px;line-height:1.55}
+.ppb h3{font-size:17px;margin:16px 0 6px;color:#fdd835}
+.ppb p,.ppb li{margin-bottom:8px;color:#e3ebf8}
+.ppb ul{padding-left:20px}
+.ppb a{color:#5bb8f5;word-break:break-all}
+.toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:20px;font-size:16px;z-index:60;display:none}
+#login,#register{background:linear-gradient(#17396a,#0a1e3f)}
+.at{font-size:40px;font-weight:700;text-align:center;margin:34px 0 34px;color:#fff}
+.in{display:block;width:100%;height:56px;border:3px solid #5f86c4;border-radius:30px;background:#fff;color:#0f1f2e;font-size:21px;padding:0 24px;margin-bottom:18px;outline:0}
+.in::placeholder{color:#8b8f97}
+.in:focus{border-color:#1de9c0}
+.abtn{display:block;width:100%;height:58px;border:0;border-radius:30px;color:#fff;font-size:22px;font-weight:700;text-transform:uppercase;box-shadow:0 5px 12px #0006}
+.abtn.g{background:linear-gradient(90deg,#00a443,#1bdc12)}
+.abtn.d{background:linear-gradient(90deg,#0b2b5e,#1c4cb0);border:2px solid #5f86c4}
+.aerr{min-height:24px;text-align:center;color:#ff8a80;font-size:17px;margin:2px 0 10px}
+.anote{text-align:center;color:#fdd835;font-size:17px;margin:-14px 0 18px}
+.alink{text-align:center;font-size:19px;margin:26px 0 0;color:#fff}
+.aor{text-align:center;font-weight:700;font-size:20px;margin:30px 0}
+.aback{background:none;border:0;color:#b9c6dd;padding:6px;margin-left:-4px}
+</style>
+<style>
+
+/* ===== FREEIILM premium mobile redesign (visual layer only) ===== */
+:root{
+  color-scheme:dark;
+  --bg:#07152d;
+  --bg2:#0b1e3d;
+  --splash:#07152d;
+  --yellow:#e8bd62;
+  --dark:#102746;
+  --link:#7fc7ff;
+  --surface:#102747;
+  --surface2:#142f52;
+  --line:rgba(160,195,231,.18);
+  --muted:#a9bdd5;
+  --gold:#e8bd62;
+}
+html,body{width:100%;height:100%;min-height:100%;background:#050f20;color:#f5f8ff}
+body{overscroll-behavior:none}
+#app{
+  width:100%;max-width:480px;height:100%;height:100dvh;min-height:100%;
+  margin:0 auto;overflow:hidden;position:relative;
+  background:linear-gradient(160deg,#0c2344 0%,#07162e 52%,#0a1d38 100%);
+  box-shadow:0 0 55px rgba(0,0,0,.48);
+  border-left:1px solid rgba(255,255,255,.035);
+  border-right:1px solid rgba(255,255,255,.035)
+}
+.screen{
+  padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(26px + env(safe-area-inset-bottom,0px));
+  scrollbar-width:thin;scrollbar-color:#42658d transparent;
+  background:linear-gradient(160deg,#0c2344 0%,#07162e 58%,#0a1d38 100%);
+  -webkit-overflow-scrolling:touch
+}
+.screen.on{display:block}
+#splash.on{display:flex}
+#splash{background:radial-gradient(ellipse at 50% 38%,#183e68 0%,#0b2343 42%,#061329 100%)}
+.logo{
+  width:112px;height:112px;border-radius:32px;background:#fff;
+  box-shadow:0 18px 50px rgba(0,0,0,.34),0 0 0 8px rgba(232,189,98,.09);
+}
+#splash h1{font-family:Georgia,"Times New Roman",serif;font-size:25px;letter-spacing:5px;font-weight:600;color:#f1d18f;margin-top:28px}
+button,a{ -webkit-tap-highlight-color:transparent}
+button{font-family:inherit;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.985);filter:brightness(1.12)}
+.top{align-items:flex-start;gap:12px;margin-bottom:24px}
+.ver{font-size:10px;letter-spacing:1.7px;text-decoration:none;color:#91aaca;font-weight:800;margin:2px 0 13px}
+.name{font-size:clamp(27px,8vw,34px);letter-spacing:-.8px;font-weight:800;color:#fff;line-height:1.05;max-width:180px;overflow-wrap:anywhere}
+.cls{font-size:14px;font-style:normal;color:#e8bd62;font-weight:700;letter-spacing:.3px;margin-top:9px}
+.btns{gap:9px;align-items:flex-end}
+.row{gap:8px}
+.round{width:42px;height:42px;background:#173456;border:1px solid var(--line);box-shadow:0 5px 16px #0003}
+.round svg{width:21px;height:21px}
+.pill{height:42px;border-radius:13px;padding:0 13px;font-size:13px;font-weight:800;letter-spacing:.15px;background:#173456;border:1px solid var(--line);box-shadow:0 5px 15px #0002}
+.pill.y{height:39px;background:linear-gradient(135deg,#f0d28e,#d9a94d);color:#17233a;font-size:12px;border:0;box-shadow:0 7px 18px rgba(219,174,91,.18)}
+.card{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);border-radius:22px;
+  padding:22px 21px;margin-top:14px;box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+.card:after{content:"";position:absolute;width:155px;height:155px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-55px;top:-68px;z-index:-1;box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 38px rgba(255,255,255,.02)}
+.card h2{font-size:22px;line-height:1.2;letter-spacing:-.4px;font-weight:800}
+.card p{font-size:13px;line-height:1.5;margin-top:8px;color:rgba(255,255,255,.78)}
+.c1{height:142px;margin-top:18px;justify-content:center;background:linear-gradient(125deg,#b98538 0%,#d9ad62 48%,#f0d596 100%);color:#10213a}
+.c1 p{color:#263b56}
+.c2{height:142px;justify-content:center;background:linear-gradient(125deg,#123a69 0%,#15558a 55%,#2477a7 100%)}
+.c2 h2{font-size:20px}
+.links{margin:18px 0 18px;gap:10px;row-gap:10px;font-size:13px}
+.links a{
+  min-height:48px;padding:0 12px;border-radius:14px;gap:9px;
+  background:rgba(255,255,255,.055);border:1px solid var(--line);
+  color:#eaf2ff;font-size:12px;font-weight:700;letter-spacing:.1px
+}
+.links a:nth-child(even){justify-self:stretch}
+.links a span{font-size:17px!important;color:#e8bd62!important}
+.notif{
+  height:auto;min-height:94px;border:1px solid rgba(232,189,98,.32);
+  border-radius:17px;padding:15px 16px;background:linear-gradient(135deg,rgba(232,189,98,.09),rgba(255,255,255,.035));
+  color:#dce8f8;font-size:12px;line-height:1.55;font-style:normal;
+}
+.notif b{font-size:13px;letter-spacing:.3px;color:#f0d18f;margin-bottom:7px}
+.back,.aback{width:38px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.07);color:#e4edf9;border:1px solid var(--line);padding:4px;margin:0}
+.back svg,.aback svg{width:22px;height:22px}
+.bar,.gbar{
+  height:44px;margin:-20px -20px 0;padding:6px 19px;
+  display:flex;align-items:center;background:rgba(255,255,255,.025);
+  border-bottom:1px solid rgba(255,255,255,.055)
+}
+.sub{background:linear-gradient(160deg,#0c2344,#07162e)}
+h1.t{font-size:clamp(25px,7vw,31px);line-height:1.15;letter-spacing:-.7px;font-weight:800;margin:27px 0 19px;color:#f7f9ff}
+#study h1.t{margin:25px 0 18px}
+#math h1.t,#physics h1.t,#gen h1.t{font-size:clamp(23px,6.4vw,29px);line-height:1.22;margin:25px 0 18px}
+.credits{font-size:24px;gap:11px;margin-top:27px;color:#f3d28f}
+.credits svg{width:34px;height:32px}
+.ad{display:flex;width:100%;margin-top:15px;border:1px solid var(--line);background:#122b4b;border-radius:15px;padding:11px 13px;font-size:12px;line-height:1.4;color:#e7effb}
+.ad i{width:30px;height:30px;flex:0 0 30px;background:#07182e;border:1px solid rgba(232,189,98,.3)}
+.dl{margin-top:30px;padding:17px 15px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.045)}
+.dl h2{font-size:19px;line-height:1.25}
+.x{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.08);font-size:21px}
+#settings{background:linear-gradient(160deg,#0c2344,#07162e)}
+#settings h1.t{margin-top:22px}
+.lbl{font-size:14px;color:#9fb9d8;margin-top:34px;font-weight:700}
+.cur{font-size:24px;font-style:normal;color:#f0d18f;font-weight:800;margin-top:9px}
+.chg{font-size:17px;margin-top:38px;font-weight:800}
+.radios{gap:10px;margin-top:20px;font-size:15px;flex-wrap:wrap}
+.radios label{
+  flex:1;min-width:52px;min-height:48px;justify-content:center;gap:8px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);
+  font-size:14px;font-weight:700
+}
+.radios input{width:17px;height:17px;border:2px solid #7890ad;flex:0 0 17px}
+.radios input:checked{border-color:#e8bd62;background:radial-gradient(#e8bd62 45%,transparent 50%)}
+.upd{
+  position:sticky;left:auto;bottom:0;transform:none;width:100%;height:52px;
+  margin-top:40px;border-radius:15px;background:linear-gradient(120deg,#d9a94d,#f0d596);
+  color:#17233a;font-size:13px;letter-spacing:.5px;font-weight:900;
+  box-shadow:0 9px 22px rgba(219,174,91,.18)
+}
+#study{background:linear-gradient(160deg,#0c2344,#07162e)}
+.sub-card{
+  height:auto;min-height:66px;width:100%;padding:14px 16px;margin:0 0 11px;
+  border:1px solid var(--line);border-radius:16px;text-align:left;
+  background:linear-gradient(120deg,#122e50,#102541);color:#f3f7ff;
+  box-shadow:0 7px 18px rgba(0,0,0,.16);font-size:15px;font-weight:750;line-height:1.35;
+  position:relative
+}
+.sub-card:after,.unit:after{content:"›";margin-left:auto;padding-left:10px;color:#e8bd62;font-size:25px;font-weight:400}
+#math,#physics,#gen,#unit{background:linear-gradient(160deg,#0c2344,#07162e 72%,#0a1d38)}
+#math .bar,#physics .bar,#gen .bar,#unit .gbar{background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.055)}
+.unit{
+  min-height:64px;height:auto;width:100%;padding:13px 14px;margin:0 0 10px;
+  border:1px solid var(--line);border-radius:15px;background:linear-gradient(120deg,#122e50,#102541);
+  color:#edf4ff;font-size:14px;font-weight:650;line-height:1.4;
+  box-shadow:0 7px 18px rgba(0,0,0,.16);text-align:left
+}
+#unit h1.ut{font-size:clamp(22px,6vw,27px);font-weight:800;line-height:1.25;margin:24px 0 18px;color:#f7f9ff}
+.ex{
+  width:100%;height:auto;min-height:56px;padding:12px 14px;margin:0 0 10px;
+  border:1px solid var(--line);border-radius:14px;background:#122b4a;color:#edf4ff;
+  font-size:13px;font-weight:650;text-align:left;box-shadow:0 6px 15px rgba(0,0,0,.15)
+}
+.ex:after{content:"›";float:right;color:#e8bd62;font-size:21px;line-height:16px}
+#gen.chemistry11,#unit.chemistry11,#gen.computer11,#unit.computer11,#gen.biology11,#unit.biology11,#gen.islamiat11,#unit.islamiat11,#gen.ttq11,#unit.ttq11{background:linear-gradient(160deg,#0c2344,#07162e 72%,#0a1d38)}
+#gen.chemistry11 .bar,#unit.chemistry11 .gbar,#gen.computer11 .bar,#unit.computer11 .gbar,#gen.biology11 .bar,#unit.biology11 .gbar,#gen.islamiat11 .bar,#unit.islamiat11 .gbar,#gen.ttq11 .bar,#unit.ttq11 .gbar{background:rgba(255,255,255,.025)}
+#login,#register{background:radial-gradient(ellipse at 50% 0%,#173c65 0%,#0b2343 44%,#07162e 100%)}
+.at{font-size:30px;letter-spacing:-.5px;margin:35px 0 27px;color:#f6f8ff}
+.in{
+  width:100%;height:52px;border:1px solid rgba(164,196,231,.28);border-radius:14px;
+  background:rgba(255,255,255,.075);color:#fff;font-size:15px;padding:0 16px;margin-bottom:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035)
+}
+.in::placeholder{color:#9fb2ca}
+.in:focus{border-color:#e8bd62;box-shadow:0 0 0 3px rgba(232,189,98,.12)}
+.abtn{
+  width:100%;height:52px;border-radius:14px;font-size:14px;letter-spacing:.45px;
+  font-weight:850;box-shadow:0 8px 20px rgba(0,0,0,.2)
+}
+.abtn.g{background:linear-gradient(120deg,#d9a94d,#f0d596);color:#14243a}
+.abtn.d{background:linear-gradient(120deg,#164a78,#1e6b9a);border:1px solid rgba(150,204,245,.28);color:#fff}
+.aerr{font-size:13px;min-height:22px}
+.anote{font-size:13px;color:#f0d18f;margin:0 0 17px}
+.alink{font-size:13px;color:#c5d6eb;margin:20px 0 0}
+.aor{font-size:12px;color:#829bb8;margin:22px 0}
+#register .radios{margin-top:14px}
+#register p{font-size:12px!important;line-height:1.55!important}
+.pp{background:rgba(2,9,20,.78);backdrop-filter:blur(9px);padding:16px}
+.ppbox{width:100%;max-height:88%;background:#0d2341;border:1px solid rgba(232,189,98,.25);border-radius:20px;box-shadow:0 20px 55px #0008}
+.pph{padding:14px 16px;background:linear-gradient(110deg,#153d67,#174f7b);font-size:15px}
+.pph button{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.1);font-size:22px}
+.ppb{padding:16px;font-size:13px;line-height:1.6}
+.ppb h3{font-size:14px;color:#f0d18f}
+.ppb p,.ppb li{color:#d7e3f2}
+.ppb a{color:#8dcfff}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 36px);width:max-content;background:#e8bd62;color:#14243a;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0006}
+#em .pill.y{height:44px}
+#em .pill{height:44px}
+@media(min-width:481px){
+  body{padding:14px 0;background:radial-gradient(ellipse at center,#17365b,#040b17)}
+  #app{height:calc(100dvh - 28px);min-height:560px;border-radius:28px;border:1px solid rgba(255,255,255,.12)}
+}
+@media(max-width:360px){
+  .screen{padding-left:15px;padding-right:15px}
+  .bar,.gbar{margin-left:-15px;margin-right:-15px;padding-left:14px}
+  .top{gap:7px}
+  .name{font-size:26px;max-width:145px}
+  .pill{padding:0 10px;font-size:12px}
+  .round{width:38px;height:38px}
+  .card{padding-left:17px}
+  .links a{padding:0 8px;font-size:11px}
+}
+
+
+.swnote{font-size:17px;line-height:1.45;margin:28px 4px 18px;color:#e3ebf8}
+</style>
+</head>
+<body>
+<div id="app">
+ <section id="splash" class="screen on">
+  <div class="logo"><svg width="70" height="56" viewBox="0 0 70 56"><path d="M4 12 18 6v34L4 46z" fill="#2eaa3c"/><path d="M66 12 52 6v34l14 6z" fill="#2eaa3c"/><path d="M4 46 35 54 66 46 52 40 35 48 18 40z" fill="#24a038"/><path d="M18 6C26 8 32 12 35 18c3-6 9-10 17-12" fill="none" stroke="#c9a227" stroke-width="2"/><text x="35" y="30" text-anchor="middle" font-size="9" fill="#b8962a" font-family="Georgia">FREE IILM</text></svg></div>
+  <h1>FREE IILM</h1>
+ </section>
+
+<section id="login" class="screen">
+  <h1 class="at" style="margin-top:70px">Login</h1>
+  <div id="lnote" class="anote"></div>
+  <input id="lEmail" class="in" type="email" placeholder="Email" autocomplete="username">
+  <input id="lPass" class="in" type="password" placeholder="Password" autocomplete="current-password">
+  <div id="lErr" class="aerr"></div>
+  <button id="lBtn" class="abtn g" onclick="doLogin()">Login</button>
+  <div id="lResend" class="alink" onclick="resendVerify()" style="display:none;cursor:pointer;color:#5bb8f5;text-decoration:underline;font-size:17px;margin-top:16px">Resend verification email</div>
+  <div class="alink" onclick="forgetPass()" style="cursor:pointer">Forget Password ?</div>
+  <div class="aor">OR</div>
+  <button class="abtn d" style="width:70%;margin:0 auto" onclick="showRegister()">Create Account</button>
+ </section>
+
+ <section id="register" class="screen">
+  <button class="aback" onclick="go('login')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+  <h1 class="at" style="margin-top:6px;margin-bottom:24px">Create Account</h1>
+  <input id="rName" class="in" type="text" placeholder="Name" autocomplete="name">
+  <input id="rEmail" class="in" type="email" placeholder="Email" autocomplete="email">
+  <input id="rPass" class="in" type="password" placeholder="Password" autocomplete="new-password">
+  <input id="rPass2" class="in" type="password" placeholder="Confirm Password" autocomplete="new-password">
+  <div style="text-align:center;font-size:24px;font-weight:700;margin:26px 0 0">Choose any class : ?</div>
+  <div class="radios" style="justify-content:center;margin-top:20px;gap:14px">
+   <label><input type="radio" name="rc" value="9" checked>9</label><label><input type="radio" name="rc" value="10">10</label><label><input type="radio" name="rc" value="11">11</label><label><input type="radio" name="rc" value="12">12</label>
+  </div>
+  <p style="font-size:17px;line-height:1.4;margin:26px 4px 14px;color:#e3ebf8">By clicking the below button, it indicate that you have read and agree to our Terms and <a onclick="openPolicy()" style="color:#5bb8f5;text-decoration:underline;cursor:pointer">Privacy Policy</a>. If you want to know more about our terms, please visit our official website.</p>
+  <div id="rErr" class="aerr"></div>
+  <button id="rBtn" class="abtn d" onclick="doRegister()">Create Account</button>
+  <div style="height:20px"></div>
+ </section>
+
+ <section id="home" class="screen">
+  <div class="top">
+   <div><div class="ver">FREE IILM.COM: V3.6</div><div class="name" id="uname">ali</div><div class="cls" id="clsTxt">Class 9</div></div>
+   <div class="btns">
+    <div class="row">
+     <button class="round" onclick="go('settings')" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+     <button class="pill" onclick="go('logout')">&#8614; Logout</button>
+    </div>
+    <button class="pill y">&#9636; Visit Website</button>
+   </div>
+  </div>
+  <button class="card c1" onclick="go('study')"><h2>Study Notes</h2><p>Best quality notes are available here.</p></button>
+  <button class="card c2" onclick="go('downloads')"><h2>Downloaded Notes (Offline)</h2><p>Your downloaded notes are here.</p></button>
+  <div class="links">
+   <a onclick="shareApp()"><span style="color:#5bb8f5">&#10150;</span>Share App</a><a onclick="openPolicy()"><span style="color:#5bb8f5">&#9921;</span>Privacy Policy</a>
+   <a onclick="rateApp()"><span style="color:#5bb8f5">&#9734;</span>Rate App</a><a onclick="emailUs()"><span style="color:#5bb8f5">&#9993;</span>Email Us</a>
+  </div>
+  <div class="notif"><b>Notifications / Updates</b>&#128204; [Nov 25, 2026]: Latest notes are available on our website first. Visit our website for early access!</div>
+ </section>
+
+ <section id="downloads" class="screen sub">
+  <div class="bar"><button class="back" onclick="go('home')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <div class="credits"><svg width="44" height="40" viewBox="0 0 44 40"><path d="M2 4h40l-8 0-12 34L2 4z" fill="#f0a500"/><path d="M12 4l10 34 10-34" fill="none" stroke="#0f2c5c" stroke-width="3"/></svg>Credits : 0</div>
+  <div class="ad"><i></i>Watch an Ad and Get 2 free Credits</div>
+  <div class="dl"><h2>Downloaded Notes</h2><button class="x" onclick="go('home')">&#10005;</button></div>
+ </section>
+
+ <section id="settings" class="screen">
+  <div class="bar" style="background:transparent"><button class="back" onclick="go('home')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <h1 class="t" style="margin-top:24px">Setting</h1>
+  <div class="lbl">Current class :</div>
+  <div class="cur" id="curTxt">Class 9</div>
+  <div class="chg">Change your class :</div>
+  <div class="radios" id="radios">
+   <label><input type="radio" name="c" value="9" checked>9</label><label><input type="radio" name="c" value="10">10</label><label><input type="radio" name="c" value="11">11</label><label><input type="radio" name="c" value="12">12</label>
+  </div>
+  <p class="swnote">Class switch karne ke liye apna Gmail aur password likhein.</p>
+  <input id="sEmail" class="in" type="email" placeholder="Gmail" autocomplete="username">
+  <input id="sPass" class="in" type="password" placeholder="Password" autocomplete="current-password">
+  <div id="sErr" class="aerr" role="alert"></div>
+  <button id="sBtn" class="abtn d" onclick="upd()">Switch Class</button>
+ </section>
+
+ <section id="logout" class="screen">
+  <div class="bar" style="background:transparent"><button class="back" onclick="go('home')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <h1 class="t" style="margin-top:24px">Logout</h1>
+  <p class="swnote">Kya aap logout karna chahte hain? Dobara andar aane ke liye Gmail aur password dena hoga.</p>
+  <button id="oBtn" class="abtn d" onclick="doLogout()">Logout</button>
+ </section>
+
+ <section id="study" class="screen">
+  <button class="back" onclick="go('home')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+  <h1 class="t">Study Notes</h1>
+  <div id="subjects"></div>
+ </section>
+
+ <section id="math" class="screen">
+  <div class="bar"><button class="back" onclick="go('study')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <h1 class="t" id="mathT">Mathematics (2025-26)</h1>
+  <div id="units"></div>
+ </section>
+
+ <section id="unit" class="screen">
+  <div class="gbar"><button class="back" onclick="go(unitBack)" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <h1 class="ut" id="unitT"></h1>
+  <div id="unitList"></div>
+ </section>
+
+ <section id="gen" class="screen">
+  <div class="bar"><button class="back" onclick="gback()" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <h1 class="t" id="gtitle"></h1>
+  <div id="glist"></div>
+ </section>
+
+ <section id="physics" class="screen">
+  <div class="bar"><button class="back" onclick="go('study')" aria-label="Back"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button></div>
+  <h1 class="t" id="physT">Physics (2025-26)</h1>
+  <div id="chapters"></div>
+ </section>
+<div id="pp" class="pp" onclick="if(event.target===this)closePolicy()"><div class="ppbox"><div class="pph"><span>Privacy Policy – FREEIILM</span><button onclick="closePolicy()" aria-label="Close">&#10005;</button></div><div class="ppb"><p><b>Last Updated:</b> December 7, 2026</p><p>Welcome to FREEIILM – Your Learning, Your Future.</p><p>At FREEIILM, we respect your privacy and are committed to protecting the information of our users. This Privacy Policy explains what information may be collected, how it is used, and how it is protected when you use our educational application.</p><p>By accessing or using FREEIILM, you acknowledge this Privacy Policy.</p><h3>1. Information We Collect</h3><p>FREEIILM may collect the following types of information, depending on the features and services enabled in the app:</p><ul><li>Device information and device type.</li><li>App usage and performance information.</li><li>App version and technical information.</li><li>Information voluntarily provided by users.</li><li>Error reports and diagnostic information.</li></ul><h3>2. How We Use Your Information</h3><p>Information may be used to:</p><ul><li>Improve the FREEIILM application.</li><li>Provide educational materials and study resources.</li><li>Improve app performance and stability.</li><li>Fix bugs and technical issues.</li><li>Maintain application security.</li><li>Enhance the overall learning experience.</li></ul><h3>3. Log Data</h3><p>FREEIILM may collect log and diagnostic information through the app or integrated services. This information may include device details, app activity, crash reports, and technical statistics.</p><p>This helps us maintain and improve the application's functionality.</p><h3>4. Cookies and Similar Technologies</h3><p>FREEIILM or its integrated third-party services may use cookies or similar technologies where applicable.</p><p>These technologies may help improve services, understand app usage, and support advertising functionality.</p><h3>5. Advertising and Third-Party Services</h3><p>FREEIILM may use third-party services such as Google AdMob if advertising is enabled.</p><p>Third-party advertising providers may use device identifiers and other technologies to display and measure advertisements.</p><p>These providers have their own privacy policies and data-handling practices.</p><p>Google Privacy Policy:<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p><h3>6. Third-Party Privacy Policies</h3><p>Our Privacy Policy does not apply to external websites, applications, or services.</p><p>Users are encouraged to review the privacy policies of third-party services they access through FREEIILM.</p><p>We are not responsible for the privacy practices of external services.</p><h3>7. Children's Privacy</h3><p>FREEIILM is an educational application intended to provide learning resources to students.</p><p>We take children's privacy seriously. We do not knowingly collect personal information from children under the age of 13 without appropriate authorization.</p><p>If you believe that a child has provided personal information without appropriate authorization, please contact us so that we can review the matter.</p><h3>8. Data Security</h3><p>We take reasonable steps to protect information associated with our application.</p><p>However, no method of electronic storage or transmission is completely secure, and we cannot guarantee absolute security.</p><h3>9. Data Retention and Deletion</h3><p>Information is retained only for as long as necessary for the purposes described in this policy or as required by applicable law.</p><p>Where applicable, users may contact us to request information about their data or request its deletion.</p><h3>10. External Links</h3><p>Our application may contain links to external educational websites and resources.</p><p>FREEIILM does not control external websites and is not responsible for their content, security, or privacy practices.</p><h3>11. Changes to This Privacy Policy</h3><p>We may update this Privacy Policy whenever necessary.</p><p>Any changes will be published on this page with an updated revision date.</p><p>Users are encouraged to review this page periodically.</p><h3>12. Your Consent</h3><p>By using FREEIILM, you acknowledge that you have read and understood this Privacy Policy and agree to its applicable terms.</p><h3>13. Contact Us</h3><p>If you have any questions, concerns, suggestions, or privacy-related requests, please contact us:</p><p><b>Application Name:</b> FREEIILM</p><p><b>Official Support Email:</b> <a href="mailto:freeiilm.support@gmail.com">freeiilm.support@gmail.com</a></p><p>We will do our best to respond to your inquiries.</p><p><b>FREEIILM – Your Learning, Your Future.</b></p><p>© 2026 FREEIILM. All Rights Reserved.</p></div></div></div>
+<div id="em" class="pp" onclick="if(event.target===this)closeEmail()"><div class="ppbox"><div class="pph"><span>Email Us</span><button onclick="closeEmail()" aria-label="Close">&#10005;</button></div><div class="ppb" style="text-align:center"><p>Email app nahi khuli? Is address par email bhejen:</p><p><b style="font-size:18px;color:#fff;word-break:break-all">freeiilm.support@gmail.com</b></p><button class="pill y" style="margin:10px auto 0;width:100%;justify-content:center" onclick="copyMail()">Copy Email</button><button class="pill" style="margin:12px auto 0;width:100%;justify-content:center;background:#1c4cb0" onclick="gmailWeb()">Open Gmail</button></div></div></div>
+<div id="toast" class="toast"></div>
+</div>
+<script>
+var klass='9',YR='2025-26';
+function renderSubjects(){var subs=klass==='12'?["Mathematics","Pak Studies (UM)","English","Urdu","Computer","Biology","Tarjuma Tul Quran"]:klass==='10'?["Mathematics","Physics","Chemistry","Biology","Computer","English","Urdu","Pak Studies (UM)"]:["Mathematics","Physics","Chemistry","Biology","Computer","English","Urdu","Islamiat","Tarjuma Tul Quran"];
+document.getElementById('subjects').innerHTML=subs.map(function(s){return '<button class="sub-card"'+(s==='Mathematics'||s==='Physics'?' onclick="go(\''+(s==='Physics'?'physics':'math')+'\')"':' onclick="openList(&quot;'+s+'&quot;)"')+'>'+s+(YR?' ('+YR+')':'')+'</button>'}).join('')}
+renderSubjects();
+var chapters=["Chapter 1 – Physical Quantities & Measurement","Chapter 2 – Kinematics","Chapter 3 – Dynamics","Chapter 4 – Turning Effect of Forces","Chapter 5 – Work, Energy and Power","Chapter 6 – Mechanical Properties of Matter","Chapter 7 – Thermal Properties of Matter","Chapter 8 – Magnetism","Chapter 9 – Nature of Science"];
+var chapters10=["Chapter 10 - Thermal Physics","Chapter 11 - Transfer of Thermal Energy","Chapter 12 - Waves","Chapter 13 - Sound","Chapter 14 - Light","Chapter 15 - Electrostatics","Chapter 16 - Electricity","Chapter 17 - Electromagnetism","Chapter 18 - Electromagnetic Induction And Electromagnetic (E.m.) Waves","Chapter 19 - Electronics","Chapter 20 - Atomic And Nuclear Physics","Chapter 21 - Space And Environment"];
+var chapters11=['Measurements','Force and Motion','Circular and Rotational Motion','Work, Energy and Power','Solids and Fluid Dynamics','Heat and Thermodynamics','Waves and Viberations','Physical Optics and Gravitational Waves','Electrostatics and Current Electricity','Electromagnetism','Special Theory of Relativity','Nuclear and Particle Physics'].map(function(x,i){return 'Chapter '+(i+1)+' - '+x});
+function renderChapters(){document.getElementById('chapters').innerHTML=(klass==='11'?chapters11:klass==='10'?chapters10:chapters).map(function(u,i){return '<button class="unit"'+((klass==='9'||klass==='10'||klass==='11')?' onclick="openPhys('+i+')"':'')+'>[New]&nbsp;🔵&nbsp;'+u.replace('&','&amp;')+'</button>'}).join('')}
+renderChapters();
+var units=["Unit 1 – Real Numbers","Unit 2 – Logarithms","Unit 3 - Set and Functions","Unit 4 - Factorization and Algebraic Manipulation","Unit 5 - Linear Equations and Inequalities","Unit 6 - Trigonometry","Unit 7 - Coordinate Geometry","Unit 8 - Logic","Unit 9 - Similar Figures","Unit 10 - Graphs of Functions","Unit 11 - Loci and Construction","Unit 12 - Information Handling","Unit 13 - Probability"];
+var units10=["Unit 1 – Complex Numbers","Unit 2 – Quadratic Equations and Inequalities","Unit 3 – Matrices and Determinants","Unit 4 – Functions and Graphs","Unit 5 – Algebraic Fractions","Unit 6 – Vectors in Plane","Unit 7 - Trigonometry","Unit 8 - Chords and Arcs of a Circle","Unit 9 - Tangent and Angles of a Circle","Unit 10 - Practical Geometry of Circles","Unit 11 - Information Handling","Unit 12 - Probability"];
+var units12=['Functions and Limits','Differentiation','Integration','Introduction to Analytic Geometry','Linear Inequalities & Linear Programming','Conic Section','Vectors'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x.replace('&','&amp;')});
+var units11=['Complex Numbers','Functions and Graphs','Theory of Quadratic Equations','Matrices and Determinants','Partial Fractions','Sequences and Series','Permutations and Combinations','Mathematical Inductions and Binomial Theorem','Division of Polynomials','Trigonometric Identities','Trigonometric Functions and their Graphs','Limit and Continuity','Differentiation','Vectors in Space'].map(function(x,i){return 'Chapter '+(i+1)+' - '+x});
+function renderUnits(){document.getElementById('units').innerHTML=(klass==='12'?units12:klass==='11'?units11:klass==='10'?units10:units).map(function(u,i){return '<button class="unit"'+((klass==='9'||klass==='10'||klass==='11'||klass==='12')?' onclick="openUnit('+i+')"':'')+'>'+(klass==='12'?'':'[New]&nbsp;🔵&nbsp;')+u+'</button>'}).join('')}
+renderUnits();
+var N='[New]&nbsp;🔵&nbsp;',cur='';
+function CH(a,k){return a.map(function(x,i){return 'Chapter '+(i+1)+(k&&i+1>=k?' - ':' – ')+x})}
+var D={
+'Tarjuma Tul Quran_12':{t:'Tarjuma Tul Quran',b:'study',nw:0,i:['An-Nisa','Al-Ma’idah','An-Nur','Al-Ahzab','Muhammad','Al-Fath','Al-Hujurat','Al-Hadid','Al-Mujadila','Al-Hashr','Al-Mumtahanah','As-Saf','Al-Jumu’ah','Al-Munafiqun','At-Taghabun','At-Talaq','At-Tahrim'].map(function(x){return 'Surah '+x})},
+Biology_12:{t:'Biology',b:'study',nw:0,i:['Homeostasis','Support and Movements','Coordination and Control','Reproduction','Growth and Development','Chromosomes and DNA','Cell Cycle','Variation and Genetics','Biotechnology','Evolution','Ecosystem','Some Major Ecosystems','Man and His Environment'].map(function(x,i){return 'Chapter '+(i+15)+' - '+x})},
+Computer_12:{t:'Computer',b:'study',nw:0,i:['Data Basics','Basic Concepts and Terminology of Databases','Database Design Process','Data Integrity and Normalization','Introduction to Microsoft Access','Table and Query','Microsoft Access Forms and Reports','Getting Started with C','Elements of C','Input/Output','Decision Constructs','Loop Constructs','Functions in C','File Handling in C'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+Urdu_12:{t:'Urdu',b:'study',nw:0,i:[['Chapters','UrduChapters'],['Nazams Portion','UrduNazams'],['Ghazals Portion','UrduGhazals'],['Grammar Portion','UrduGrammar']]},
+UrduChapters_12:{t:'Chapters',lt:1,b:'Urdu',nw:0,i:['Manaqib Umar Bin Abdul Aziz','Tashkeel e Pakistan','Nawab Mohsin ul Malik','Mehnat pasand Khirad Mand','Akbari ki Hamaqatein','Pehli Fatah','Dastak','Hawai','Molana Zafar Ali','Qartaba ka Qazi','Mawasalat','Molvi Nazeer Ahmad','Ek Safarnama','Ayub Abassi'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+UrduNazams_12:{t:'Nazams Portion',lt:1,b:'Urdu',nw:0,i:['Hamad','Naat','Khuda Sarsabaz Rakhy Is Chaman ko Meharban ho kr','Islami Masawaat','Suragh E Rahroo','Admi','Nojawan Sy Khitab','Aik Kohistani Safar k Doran me','Taghaeyur','Kitaat'].map(function(x,i){return 'Nazam '+(i+1)+' – '+x})},
+UrduGhazals_12:{t:'Ghazals Portion',lt:1,b:'Urdu',nw:0,i:['Khawaja Meer Dard','Khawaja Meer Dard','Sheikh Ghulam Hamdani','Sheikh Ghulam Hamdani','Mirza Asad Ullah Ghalib','Mirza Asad Ullah Ghalib','Allama Muhammad Iqbal','Allama Muhammad Iqbal','Nasir Kazmi','Nasir Kazmi','Faraq Gorakhpoori','Tabish Daihlavi'].map(function(x,i){return 'Ghazal '+(i+1)+' – '+x})},
+UrduGrammar_12:{t:'Grammar Portion',lt:1,b:'Urdu',nw:0,i:['Aap Beeti','Khatoot','Mazameen','Extra Grammar MCQ’s']},
+English_12:{t:'English',b:'study',nw:0,i:[['Chapters','EnglishNotes'],['Good-Bye, Mr. Chips','EnglishChips'],['Grammar','EnglishGrammar']]},
+EnglishNotes_12:{t:'Chapters',lt:1,b:'English',nw:0,i:['The Dying Sun','Using The Scientific Method','Why Boys Fail in College','End of Term','On Destroying Books','The Man Who was a Hospital','My Financial Career','China’s Way to Progress','Hunger and Population Explosion','The Jewel of The world','First Year at Harrow','Hitch Hiking Across the Sahara','Sir Alexander Fleming','Louis Pasteur','Mustafa Kamal'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+EnglishChips_12:{t:'Good-Bye, Mr. Chips',lt:1,b:'English',nw:0,i:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(function(n){return 'Chapter '+n+' Notes'})},
+EnglishGrammar_12:{t:'Grammar',lt:1,b:'English',nw:0,i:['Correction of Sentences','Essays','Idioms and Idiomatic Phrases','Paragraph Translations','Prepositions']},
+'Pak Studies (UM)_12':{t:'Pak Studies (UM)',b:'study',nw:0,i:['Islam aur Pakistan','Siyasi aur Aini Irtiqa','Intezami Nizam','Insani Huqooq','Pakistan ka Nizam-e-Taleem','Khail aur Sair-o-Siyahat'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+Urdu_11:{t:'Urdu (2025-26)',b:'study',nw:1,i:[['Chapters, Ghazals, Nazams','UrduChapters'],['Grammar Portion','UrduGrammar']]},
+UrduChapters_11:{t:N+'Chapters, Ghazals, Nazams',lt:1,b:'Urdu',i:['Hamd','Naat','Akhlaq-e-Nabvi SAW','Faqa ma Roza','Makateeb e Ghalib','Aik Ustad Adalat Mein','Charpai','Aur Pakistan bn Gya','Naya Qanoon','Dehleez','Tareekh ka Kafan','Pakistani Zubane aur un ka bahmi rishta','Ay Wadi e Lolaab','O Des Se Aane Wale Bata','Azadi','Ikhlas','Khara Dinner','Patta Patta Buta Buta Hal Hamara Jaane Hai','Sar Mein Sauda Bhi Nahi Dil Mein Tamana Bhi Nahi','Bechain Bohat Phirna Ghabraye Hue Rahna','Silsaly tor Gaya wo Sabhi jataty jataty','Badban Khulne Se Pehle ka Ishara'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x+' (New)'})},
+UrduGrammar_11:{t:N+'Grammar Portion',lt:1,b:'Urdu',i:['Raseedat','Rudaad','Mukaalma','Roznaamcha','Talkhees','Extra Grammar MCQ’s'].map(function(x){return x+' (New)'})},
+English_11:{t:'English (2025-26)',b:'study',nw:1,i:[['Chapters','EnglishNotes'],['Grammar','EnglishGrammar']]},
+EnglishNotes_11:{t:N+'Chapters',lt:1,b:'English',i:['Khatam-un-Nabiyeen Hazrat Muhammad (PBUH)','Responsibility of the Youth in Nation-Building','A Bird, Came Down the Walk','Team Moon','Impact of Global Warming on Pakistan','The Echoing Green','What You do is What You are','Clean Water','Freedom','The Punishment of Shahpesh, Persian, on Khipil, the Builder','Those Winter Sundays','The Impact of AI on Society, Human Relationships, and Ethics','Ruba’iyat','The End of the Beginning'].map(function(x,i){return 'Unit '+(i+1)+' – '+x+' (New)'})},
+EnglishGrammar_11:{t:N+'Grammar',lt:1,b:'English',i:['Applications','Correct Use of Verb','Letters','Pair of Words','Punctuation','Stories']},
+Biology_11:{t:'Biology (2025-26)',b:'study',nw:1,i:CH(['Biodiversity & Classification','Bacteria and Viruses','Cells & Subcellular Organelles','Biomolecules','Enzymes','Bioenergetics','Structural and Computational Biology','Plant Physiology','Human Digestive System','Human Respiratory System','Human Circulatory System','Human Skeletal and Muscular Systems'],4)},
+Computer_11:{t:'Computer (2025-26)',b:'study',nw:1,i:['Introduction to Software Development','Python Programming','Algorithms and Problem Solving','Computational Structures','Data Analytics','Emerging Technologies','Legal and Ethical Aspects of Computing System','Online Research and Digital Literacy','Entrepreneurship in Digital Age'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+Chemistry_11:{t:'Chemistry (2025-26)',b:'study',nw:1,i:['Periodic Table and Periodic Properties','Atomic Structure','Chemical Bonding','Stoichiometry','States and Phases of Matter','Chemical Energetics','Reaction Kinetics','Chemical Equilibrium','Acid-Base Chemistry','Electrochemistry','Hydrocarbons','Nitrogen and Sulfur','Halogens','Atmosphere','Basic Separation Techniques','Lab Safety and Practical Skills'].map(function(x,i){return 'Chapter '+(i+1)+' - '+x})},
+Urdu_10:{t:'Urdu (2025-26)',b:'study',nw:1,i:[['Chapters','UrduChapters'],['Grammar','UrduGrammar']]},
+UrduChapters_10:{t:N+'Chapters',lt:1,b:'Urdu',i:['Nazam Hamd','Nazam Naat','Akhlaq-e-Nabawi (SAW)','Sir Sayyad Ka Bachpan','Mohsin Muhalla','Kaffara','Sawere Jo Kal Aankh Meri Khuli','Dosti Ka Phal','Mera Gaon','Babil k khandar','Old Age Home','Kuch Zariya Taleem K Bab main'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+UrduGrammar_10:{t:N+'Grammar',lt:1,b:'Urdu',i:['Comprehension Tafheem Ebaraat','Essays / Mazameen']},
+English_10:{t:'English (2025-26)',b:'study',nw:1,i:[['Chapters','EnglishNotes'],['Grammar','EnglishGrammar']]},
+EnglishNotes_10:{t:N+'Chapters',lt:1,b:'English',i:['Unit 1 – Hazrat Muhammad’s (PBUH) Social Reforms for the Rights of Women, Orphans and Slaves (New)','Unit 2 – My Beloved Pakistan (New)','Unit 3 – Digital Globalisation Transforming the English Language (New)','Unit 4 – The Earth: Act Now for Tomorrow (New)','Unit 5 – The Happy Prince (New)','Review 1 (New)','Unit 6 – Drug Abuse (New)','Unit 7 – Time (New)','Unit 8 – Pollution-Free Pakistan with Greenery All Around (New)','Unit 9 – The Road Not Taken (New)','Unit 10 – The Three Questions (New)','Review 2 (New)']},
+EnglishGrammar_10:{t:N+'Grammar',lt:1,b:'English',i:['Correct Use of Verb','Grammar Translations','Preposition','Pair of Words','Direct / Indirect']},
+Computer_10:{t:'Computer (2025-26)',b:'study',nw:1,i:['Operating Systems: Structure and Services','System Recovery and Advanced Maintenance','Introduction to Python Programming','Control Structures in Python','Data Science','Introduction to Artificial Intelligence (AI), and Machine Learning','Applications of AI','Digital Entrepreneurship'].map(function(x,i){return 'Chapter '+(i+1)+' - '+x})},
+Biology_10:{t:'Biology (2025-26)',b:'study',nw:1,i:['Human Digestive System','Human Respiratory System','Human Blood Circulatory System','Human Urinary System','Coordination','Reproduction','Inheritance','Biotechnology','Diseases And Immunity','Evolution'].map(function(x,i){return 'Chapter '+(i+1)+' - '+x})},
+Chemistry_10:{t:'Chemistry (2025-26)',b:'study',nw:1,i:['States of Matter and Phase Changes','Stoichiometry','Electrochemistry','Reaction Kinetics','Salts','Nitrogen and Sulphur','Water','Organic Chemistry','Hydrocarbons','Monohydroxy Alkanes or Alcohols','Carboxylic Acids','Biochemistry','Polymers'].map(function(x,i){return 'Chapter '+(i+14)+' - '+x})},
+'Pak Studies (UM)':{t:'Pak Studies (UM) (2025-26)',b:'study',nw:1,i:['Ideological Basis of Pakistan','Pakistan Movement','History of Pakistan (1947-Uptill Now) and Constitutional Development in Pakistan','Geography of Pakistan','Pakistan and International Affairs','Resources and Economic Development of Pakistan','Population, Society and Cultural Diversity in Pakistan','Women Empowerment in Pakistan'].map(function(x,i){return 'Chapter '+(i+1)+' – '+x})},
+Chemistry:{t:'Chemistry (2025-26)',b:'study',nw:1,i:CH(['States of Matter and Phase Changes','Atomic Structure','Chemical Bonding','Stoichiometry','Energetics','Equilibria','Acid Base Chemistry','Periodic Table & Periodicity','Group Properties & Elements','Environmental Chemistry','Hydrocarbons','Empirical Data Collection and Analysis','Laboratory and Practical Skills'],10)},
+Biology:{t:'Biology (2025-26)',b:'study',nw:1,i:CH(['The Science of Biology','Biodiversity','The Cell','Cell Cycle','Tissues, Organs and Organ Systems','Biomolecules','Enzymes','Bioenergetics','Plant Physiology','Reproduction in Plants','Biostatistics'])},
+Computer:{t:'Computer (2025-26)',b:'study',nw:1,i:CH(['Introduction to Systems','Number Systems','Digital Systems and Logic Design','Systems Troubleshooting','Software Systems','Introduction to Computer Networks','Computational Thinking','Web Development with HTML, CSS and Java-Script','Data Science and Data Gathering','Emerging Techonologies in Computer Science','Ethical, Social and Legal Concerns in Computer Usage','Entrepreneurship in Digital Age'],7)},
+English:{t:'English (2025-26)',b:'study',nw:1,i:[['Chapters: Notes','EnglishNotes'],['Grammar','EnglishGrammar']]},
+EnglishNotes:{t:N+'Chapters: Notes',lt:1,b:'English',i:['The Saviour of Mankind','Patriotism','Daffodils','Hazrat Asma','Women Empowerment through Entrepreneurship','The Value of Time','If','The Impact of Globalisation on Culture and Economy','Quality Education: A Key to Success','The Silent Predator and the Majestic Prey – Snow Leopard and Markhor','The Dear Departed'].map(function(x,i){return 'Unit '+(i+1)+' – '+x+' (New)'})},
+EnglishGrammar:{t:N+'Grammar',lt:1,b:'English',i:['Applications','Letters','Stories','Idioms Phrases']},
+Urdu:{t:'Urdu (2025-26)',b:'study',nw:1,i:CH(['Nazam Hamad','Nazam Naat','Akhlaq e Hasna','Apni Madad Aap','Kaleem aur Mirza Zahir Dar baig','Naam Dev Maali','Araam o Sukoon','Katba','Ibtidai Hisab','Lari main Paroye huvay Manazr','Bhairiya','Nazam Mehnat Ki Barkaat','Nazam Javed ke Naam','Nazam Payam e Latif','Nazam Cricket aur Mushaira','Ghazal Faqirana aae sada kar chale','Ghazal Sun To Sahi Jahaan Mein Hai Tera Fasana','Ghazal Gham Hai Ya Khushi Hai Tu','Ghazal Kash Taufaan Mein Safeene Ko Utara Hota','Hosla na haro Aage Barho','Shuhdaye Pishawar ke liye ek nazam']).concat([['Grammar','UrduGrammar']])},
+UrduGrammar:{t:N+'Grammar',lt:1,b:'Urdu',i:['Jumlo Ki Durusti']},
+Islamiat:{t:'Islamiat (2025-26)',b:'study',nw:1,i:CH(['Quran Majeed aur Hadees Nabwi (S.A.W)','Imaniyat aur Ibadaat','Seerat-e-Nabwi (S.A.W)','Akhlaq-o-Adab','Husn-e-Mamlaat and Muashrat','Hidayat ke Sar Chashme aur Mashaheer-e-Islam','Islami Taleemat aur Asr Hazir ke Taqaze'])},
+'Tarjuma Tul Quran':{t:'Tarjuma Tul Quran (2025-26)',b:'study',nw:1,i:CH(['Surah Maryam','Surah Taha','Surah Al Anbiya','Surah Al Hujj','Surah Al Furqan','Surah Al Shuara','Surah An Naml','Surah Al Qasas','Surah Ankabut','Surah Rum','Surah Luqman','Surah Sajdah'])}
+};
+D.Islamiat_11=D.Islamiat;
+D['Tarjuma Tul Quran_11']={t:'Tarjuma Tul Quran (2025-26)',b:'study',nw:1,i:CH(['Surah Al-Baqarah','Surah Aal-e-Imran','Surah Al-Anfal','Surah At-Taubah'])};
+function openList(k){cur=k;document.getElementById('gen').classList.toggle('chemistry11',klass==='11'&&k==='Chemistry');document.getElementById('gen').classList.toggle('computer11',klass==='11'&&k==='Computer');document.getElementById('gen').classList.toggle('biology11',klass==='11'&&k==='Biology');document.getElementById('gen').classList.toggle('islamiat11',klass==='11'&&k==='Islamiat');document.getElementById('gen').classList.toggle('ttq11',klass==='11'&&k==='Tarjuma Tul Quran');var d=klass==='12'?(D[k+'_12']||{t:k,b:'study',nw:1,i:[]}):klass==='11'?(D[k+'_11']||{t:k+' (2025-26)',b:'study',nw:1,i:[]}):(klass==='10'&&D[k+'_10'])||D[k];curD=d;var h=document.getElementById('gtitle');h.innerHTML=d.t.replace('2025-26',YR);h.className='t'+(d.lt?' lt':'');
+ document.getElementById('glist').innerHTML=d.i.map(function(x,j){var s=typeof x==='string',t=s?x:x[0];return '<button class="unit"'+(s?((klass==='9'&&SUB9[k])||(klass==='10'&&(k==='Chemistry'||k==='Biology'||k==='Computer'||k==='Pak Studies (UM)'))||(klass==='11'&&(k==='Chemistry'||k==='Computer'||k==='Biology'||k==='Islamiat'||k==='Tarjuma Tul Quran'))||(klass==='12'&&(k==='Biology'||k==='Computer'||k==='Pak Studies (UM)'||k==='Tarjuma Tul Quran'))?' onclick="openGen('+j+')"':''):' onclick="openList(&quot;'+x[1]+'&quot;)"')+'>'+(d.nw?N:'')+t.replace(/&/g,'&amp;')+'</button>'}).join('');
+ go('gen');document.getElementById('gen').scrollTop=0}
+function gback(){var b=(curD||D[cur]).b;if(D[b])openList(b);else go(b)}
+var unitBack='math',curD=null;
+var EX9=[3,4,3,4,2,6,3,0,4,2,2,2,2];
+var EX11_COUNTS=[5,2,2,3,2,11,4,4,2,4,3,3,3,4];
+var EX10=[[1,4,1],[2,7,1],[1,6,1],[1,3,1],[1,5,1],[1,3,1],[1,4,1],[1,2,1],[1,2,1],[1,2,1],[1,2,1],[1,3,1]];
+function openUnit(i){var n=i+1,h=[],t10=klass==='10',t11=klass==='11',t12=klass==='12',U=t12?units12:(t11?units11:(t10?units10:units));
+ if(t12){var counts=[5,10,8,5,3,9,5],count=counts[i]||0;for(var k=1;k<=count;k++)h.push('Exercise '+n+'.'+k);h.push("MCQ'S")}
+ else if(t11){var count=EX11_COUNTS[i]||0;for(var k=1;k<=count;k++)h.push('Exercise '+n+'.'+k+' (New)')}
+ else if(t10){var e=EX10[i];for(var k=e[0];k<=e[1];k++)h.push('Exercise '+n+'.'+k+' (New)');h.push('MCQ’s '+n+' (New)')}
+ else for(var k=1;k<=EX9[i];k++)h.push('Exercise '+n+'.'+k+' (New)');
+ if(!t11&&!t12)h.push('Review Exercise '+n+' (New)');
+ document.getElementById('unitT').innerHTML=(t12?'':'[New] 🔵 ')+U[i];
+ document.getElementById('unitList').innerHTML=h.map(function(t){return '<button class="ex">'+t+'</button>'}).join('');
+ unitBack='math';go('unit');document.getElementById('unit').scrollTop=0}
+var SUB9={Chemistry:['Long Questions',"MCQ’s",'Short Questions'],Biology:['Long Questions',"MCQ’s",'Short Questions'],Computer:['Long Questions','Exercise Questions','Short Questions & MCQ’s'],Urdu:['Notes'],Islamiat:['Notes'],'Tarjuma Tul Quran':['Notes']};
+function openGen(i){
+ document.getElementById('unit').classList.toggle('chemistry11',klass==='11'&&cur==='Chemistry');
+ document.getElementById('unit').classList.toggle('computer11',klass==='11'&&cur==='Computer');
+ document.getElementById('unit').classList.toggle('biology11',klass==='11'&&cur==='Biology');
+ document.getElementById('unit').classList.toggle('islamiat11',klass==='11'&&cur==='Islamiat');
+ document.getElementById('unit').classList.toggle('ttq11',klass==='11'&&cur==='Tarjuma Tul Quran');
+ var L=(klass==='12'&&(cur==='Biology'||cur==='Computer'||cur==='Pak Studies (UM)'))?["MCQ'S",'LONG QUESTIONS','SHORT QUESTIONS']:(klass==='12'&&cur==='Tarjuma Tul Quran')?['NOTES']:(klass==='11'&&cur==='Biology')?['Long Questions',"MCQ’s",'Short Questions']:(klass==='11'&&(cur==='Islamiat'||cur==='Tarjuma Tul Quran'))?['Notes']:(klass==='11'&&cur==='Computer')?['Exercise Questions','Long Questions',"MCQ’s",'Short Questions']:(klass==='11'&&cur==='Chemistry')?([3,4,5,6,8,9].indexOf(i)>-1?['Long Questions',"MCQ’s",'Short Questions & Numericals']:['Long Questions',"MCQ’s",'Short Questions']):(klass==='10'&&cur==='Chemistry')?(i===1?['Long Questions',"MCQ’s",'Short Questions & Numericals']:['Long Questions',"MCQ’s",'Short Questions']):(klass==='10'&&cur==='Biology'?['Long Questions',"MCQ’s",'Short Questions']:(klass==='10'&&cur==='Computer'?['Exercise Questions','Long Questions',"MCQ's",'Short Questions']:(klass==='10'&&cur==='Pak Studies (UM)'?['Notes']:SUB9[cur])));
+ document.getElementById('unitT').innerHTML='[New] 🔵 '+curD.i[i].replace(/&/g,'&amp;');
+ document.getElementById('unitList').innerHTML=L.map(function(t){return '<button class="ex">'+t.replace(/&/g,'&amp;')+(klass==='12'?'':' (New)')+'</button>'}).join('');
+ unitBack='gen';go('unit');document.getElementById('unit').scrollTop=0}
+function openPhys(i){var t10=klass==='10',t11=klass==='11';
+ document.getElementById('unitT').innerHTML='[New] 🔵 '+(t11?chapters11:(t10?chapters10:chapters))[i].replace(/&/g,'&amp;');
+ document.getElementById('unitList').innerHTML=(t11?['Long Questions',"MCQ’s",'Short Questions','Exercise Numericals']:(t10?([21,19,17,11].indexOf(i+10)>-1?['Long Questions',"MCQ’s",'Short Questions']:['Long Questions',"MCQ’s",'Exercise Numerical','Short Questions']):((i===7||i===8)?['Long Questions','Exercise Questions',"MCQ's and Short Q"]:['Long Questions','Exercise Questions','Numericals',"MCQ's and Short Q"]))).map(function(t){return '<button class="ex">'+t+' (New)</button>'}).join('');
+ unitBack='physics';go('unit');document.getElementById('unit').scrollTop=0}
+function go(id){
+ ['sEmail','sPass'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('sErr').textContent='';
+ if(id==='settings'){var c=document.querySelector('input[name=c][value="'+klass+'"]');if(c)c.checked=true}
+ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+ document.getElementById(id).classList.add('on');
+ if(id==='splash'){setTimeout(function(){if(document.getElementById('splash').classList.contains('on'))go('home')},2000)}
+}
+function applyClass(v){
+ ['clsTxt','curTxt'].forEach(function(i){document.getElementById(i).textContent='Class '+v});
+ klass=v;YR=v==='10'?'2026-2027':v==='12'?'':'2025-26';
+ document.getElementById('mathT').textContent='Mathematics'+(YR?' ('+YR+')':'');
+ document.getElementById('physT').textContent='Physics ('+YR+')';
+ renderChapters();
+ renderUnits();
+ renderSubjects();
+ go('splash');
+}
+var PLAY_ID='com.freeiilm.app';
+var PLAY_URL='https://play.google.com/store/apps/details?id='+PLAY_ID;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2200)}
+function shareApp(){var d={title:'FREEIILM',text:'FREEIILM – Your Learning, Your Future. Download the app:',url:PLAY_URL};
+ if(navigator.share){navigator.share(d).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(d.text+' '+d.url).then(function(){toast('App link copied')},function(){toast(d.url)})}
+ else{toast(d.url)}}
+function rateApp(){window.open(PLAY_URL,'_blank')}
+var MAIL='freeiilm.support@gmail.com';
+function emailUs(){var opened=false;
+ function mark(){opened=true}
+ window.addEventListener('blur',mark,{once:true});document.addEventListener('visibilitychange',mark,{once:true});
+ var a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent('FREEIILM Support');a.target='_top';a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){if(!opened)document.getElementById('em').classList.add('on')},1200)}
+function closeEmail(){document.getElementById('em').classList.remove('on')}
+function copyMail(){if(navigator.clipboard){navigator.clipboard.writeText(MAIL).then(function(){toast('Email copied')},function(){toast(MAIL)})}else{toast(MAIL)}}
+function gmailWeb(){window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+MAIL+'&su='+encodeURIComponent('FREEIILM Support'),'_blank')}
+function openPolicy(){var p=document.getElementById('pp');p.classList.add('on');p.querySelector('.ppb').scrollTop=0}
+function closePolicy(){document.getElementById('pp').classList.remove('on')}
+
+var MEM={};
+function sget(k){try{var v=localStorage.getItem(k);return v===null?(MEM[k]===undefined?null:MEM[k]):v}catch(e){return MEM[k]===undefined?null:MEM[k]}}
+function sset(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function sdel(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}
+function val(id){return document.getElementById(id).value}
+window.__authReady=false;
+(function(){var m='Firebase load nahi hua. Internet check karein aur file ko https:// link se kholein.';
+['doLogin','doRegister','forgetPass','resendVerify'].forEach(function(n){window[n]=function(){document.getElementById(n==='doRegister'?'rErr':'lErr').textContent=m}});
+window.doLogout=function(){go('login')};window.upd=function(){go('home')};
+setTimeout(function(){if(!window.__authReady&&document.getElementById('splash').classList.contains('on')){go('login');document.getElementById('lErr').textContent=m}},4000)})();
+function showRegister(){document.getElementById('rErr').textContent='';go('register')}
+function showLogin(){document.getElementById('lErr').textContent='';document.getElementById('lPass').value='';document.getElementById('lnote').textContent='';go('login')}
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, reauthenticateWithCredential, EmailAuthProvider, setPersistence, indexedDBLocalPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Same Firebase project is used in the app and the website.
+// (Firebase web config is public by design; security comes from Auth settings + authorized domains.)
+const firebaseConfig = {
+  apiKey: "AIzaSyAE5_DVcPUSx0I6jnwxDRS6-q1QUJqFtak",
+  authDomain: "freeiilm.firebaseapp.com",
+  projectId: "freeiilm",
+  storageBucket: "freeiilm.firebasestorage.app",
+  messagingSenderId: "975155635890",
+  appId: "1:975155635890:web:715ba92989657e09178bab",
+  measurementId: "G-VD7ZKFVR25"
+};
+
+const $ = id => document.getElementById(id);
+const TIMEOUT_MS = 15000;
+const TIMEOUT_MSG = 'Request timed out. Check internet and open this page from its https:// link.';
+const HTTPS_MSG = 'Firebase Authentication needs an HTTPS link. Open this page from your https:// hosting address (not from a file or a local copy).';
+const RESET_INFO = 'Only registered emails receive a reset link. Check Spam.';
+const secureOK = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const clsKey = uid => 'fi_cls_' + uid;
+const curScreen = () => { const s = document.querySelector('.screen.on'); return s ? s.id : ''; };
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const setNote = t => { $('lnote').textContent = t || ''; };
+const setErr = t => { $('lErr').textContent = t || ''; };
+const showResend = on => { $('lResend').style.display = on ? 'block' : 'none'; };
+
+// ---------- helpers ----------
+function withTimeout(promise, ms){
+  ms = ms || TIMEOUT_MS;
+  let t;
+  const timer = new Promise((_, rej) => { t = setTimeout(() => { const e = new Error('timeout'); e.code = 'app/timeout'; rej(e); }, ms); });
+  return Promise.race([promise, timer]).finally(() => clearTimeout(t));
+}
+function friendly(code){
+  switch(code){
+    case 'app/timeout': return TIMEOUT_MSG;
+    case 'auth/operation-not-allowed': return 'Email/Password sign-in is not enabled in Firebase (Authentication > Sign-in method).';
+    case 'auth/unauthorized-domain': return 'This website domain is not authorized in Firebase (Authentication > Settings > Authorized domains).';
+    case 'auth/network-request-failed': return 'Network error. Check your internet connection and try again.';
+    case 'auth/too-many-requests': return 'Too many attempts. Please wait a few minutes and try again.';
+    case 'auth/invalid-api-key':
+    case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
+    case 'auth/api-key-not-valid': return 'The Firebase API key is not valid or is restricted for this website.';
+    case 'auth/internal-error': return 'Firebase internal error. Please try again in a moment.';
+    case 'auth/operation-not-supported-in-this-environment': return 'This environment does not support Firebase Authentication. Open the page from its https:// link.';
+    case 'auth/email-already-in-use': return 'This email is already registered. Please login (or use Resend verification email).';
+    case 'auth/weak-password': return 'Password must be at least 6 characters.';
+    case 'auth/invalid-email': return 'Please enter a valid email address.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+    case 'auth/invalid-login-credentials': return 'Incorrect email or password.';
+    case 'auth/user-disabled': return 'This account has been disabled. Contact ' + MAIL + '.';
+    default: return 'Something went wrong. Please try again.';
+  }
+}
+function errText(e){
+  const code = (e && e.code) || '';
+  if(code === 'app/timeout') return TIMEOUT_MSG;
+  return friendly(code) + (code ? ' (' + code + ')' : '');
+}
+function fail(el, e, ctx){
+  console.error('[FREEIILM auth] ' + ctx + ' failed:', e);   // error object only; passwords are never logged
+  el.textContent = errText(e);
+}
+const inflight = {};
+// Runs one action at a time per key; the button is ALWAYS restored in finally.
+async function act(key, btn, label, fn){
+  if(inflight[key]) return;
+  inflight[key] = true;
+  let old;
+  if(btn){ old = label || btn.textContent; btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = 'Please wait...'; }
+  try{ await fn(); }
+  catch(e){ console.error('[FREEIILM auth] unexpected error in ' + key + ':', e); }
+  finally{
+    inflight[key] = false;
+    if(btn){ btn.disabled = false; btn.style.opacity = ''; btn.textContent = old; }
+  }
+}
+async function safeSignOut(){
+  try{ await withTimeout(signOut(auth)); }catch(e){ console.error('[FREEIILM auth] signOut failed:', e); }
+}
+
+// ---------- https warning on Login + Register ----------
+function addHttpsWarning(){
+  if(secureOK) return;
+  ['login','register'].forEach(id => {
+    const h = document.querySelector('#' + id + ' h1');
+    if(!h || document.getElementById('httpsWarn_' + id)) return;
+    const d = document.createElement('div');
+    d.id = 'httpsWarn_' + id; d.className = 'aerr'; d.setAttribute('role','alert');
+    d.style.cssText = 'margin:0 0 14px;line-height:1.4';
+    d.textContent = HTTPS_MSG;
+    h.insertAdjacentElement('afterend', d);
+  });
+}
+addHttpsWarning();
+
+// ---------- init Firebase (never leave the page stuck) ----------
+let auth = null;
+try{
+  auth = getAuth(initializeApp(firebaseConfig));
+  // login yaad rakho: app band karke kholne par dobara login na karna pade
+  setPersistence(auth, indexedDBLocalPersistence)
+    .catch(() => setPersistence(auth, browserLocalPersistence))
+    .catch(e => console.error('[FREEIILM auth] persistence failed:', e));
+}catch(e){
+  console.error('[FREEIILM auth] Firebase init failed:', e);
+  window.__authReady = true;
+  go('login');
+  setErr(errText(e));
+}
+
+if(auth){
+
+// ---- Register: create user -> displayName -> verification email -> sign out ----
+window.doRegister = () => act('register', $('rBtn'), 'Create Account', async () => {
+  const e = $('rErr');
+  const name = val('rName').trim(), em = val('rEmail').trim().toLowerCase(), p1 = val('rPass'), p2 = val('rPass2');
+  const cls = document.querySelector('input[name=rc]:checked').value;
+  if(!name){ e.textContent = 'Please enter your name.'; return; }
+  if(!em || !validEmail(em)){ e.textContent = 'Please enter a valid email address.'; return; }
+  if(p1.length < 6){ e.textContent = 'Password must be at least 6 characters.'; return; }
+  if(p1 !== p2){ e.textContent = 'Passwords do not match.'; return; }
+  e.textContent = '';
+
+  let user;
+  try{
+    const cred = await withTimeout(createUserWithEmailAndPassword(auth, em, p1));
+    user = cred.user;
+  }catch(err){ fail(e, err, 'createUser'); return; }      // nothing was created -> stay on Register with the real error
+
+  try{ localStorage.setItem(clsKey(user.uid), cls); }catch(_){}
+  try{ await withTimeout(updateProfile(user, { displayName: name })); }catch(err){ console.error('[FREEIILM auth] updateProfile failed:', err); }
+
+  let sent = false, sendErr = null;
+  try{ await withTimeout(sendEmailVerification(user)); sent = true; }catch(err){ sendErr = err; console.error('[FREEIILM auth] sendEmailVerification failed:', err); }
+  await safeSignOut();
+
+  ['rName','rEmail','rPass','rPass2'].forEach(i => $(i).value = '');
+  $('lEmail').value = em; $('lPass').value = '';
+  go('login'); $('login').scrollTop = 0;
+  if(sent){
+    setErr(''); showResend(false);
+    setNote('Verification email sent to ' + em + '. Check Inbox, Spam and Promotions.');
+  }else{
+    // account is kept; user can resend
+    setNote('Your account was created, but the verification email could not be sent. Enter your password and tap "Resend verification email".');
+    setErr(errText(sendErr));
+    showResend(true);
+  }
+});
+
+// ---- Login: only verified emails get in ----
+window.doLogin = () => act('login', $('lBtn'), 'Login', async () => {
+  const em = val('lEmail').trim().toLowerCase(), pw = val('lPass');
+  setNote(''); showResend(false);
+  if(!em || !pw){ setErr('Please enter email and password.'); return; }
+  setErr('');
+  let cred;
+  try{ cred = await withTimeout(signInWithEmailAndPassword(auth, em, pw)); }
+  catch(err){ fail($('lErr'), err, 'signIn'); return; }
+  if(!cred.user.emailVerified){
+    await safeSignOut();
+    setErr('Email not verified yet. Open the verification email (check Inbox, Spam, Promotions), tap the link, then login.');
+    showResend(true);
+    return;
+  }
+  $('lEmail').value = ''; $('lPass').value = '';   // onAuthStateChanged opens the app
+});
+
+// ---- Resend verification email ----
+window.resendVerify = () => act('resend', null, '', async () => {
+  const em = val('lEmail').trim().toLowerCase(), pw = val('lPass');
+  if(!em || !pw){ setErr('Enter your email and password above, then tap Resend verification email.'); return; }
+  setErr(''); setNote('Sending...');
+  let cred;
+  try{ cred = await withTimeout(signInWithEmailAndPassword(auth, em, pw)); }
+  catch(err){ setNote(''); fail($('lErr'), err, 'resend-signIn'); return; }
+  if(cred.user.emailVerified){ setNote('Your email is already verified. Tap Login.'); showResend(false); await safeSignOut(); return; }
+  try{
+    await withTimeout(sendEmailVerification(cred.user));
+    setNote('Verification email sent again to ' + em + '. Check Inbox, Spam and Promotions.');
+  }catch(err){ setNote(''); fail($('lErr'), err, 'resend-send'); }   // includes auth/too-many-requests
+  await safeSignOut();
+});
+
+// ---- Forgot password ----
+window.forgetPass = () => act('forgot', null, '', async () => {
+  const em = val('lEmail').trim().toLowerCase();
+  setNote(''); setErr('');
+  if(!em || !validEmail(em)){ setErr('Enter your email above, then tap Forget Password.'); return; }
+  setNote('Sending...');
+  try{
+    await withTimeout(sendPasswordResetEmail(auth, em));
+    console.info('[FREEIILM auth] sendPasswordResetEmail request accepted by Firebase');
+    setNote('If an account exists for ' + em + ', a password reset email has been sent. ' + RESET_INFO);
+  }catch(err){
+    if(err && err.code === 'auth/user-not-found'){
+      console.info('[FREEIILM auth] sendPasswordResetEmail: auth/user-not-found');
+      setNote('If an account exists for ' + em + ', a password reset email has been sent. ' + RESET_INFO);   // generic on purpose
+    }else{ setNote(''); fail($('lErr'), err, 'passwordReset'); }
+  }
+});
+
+// ---- Logout ----
+window.doLogout = () => act('logout', $('oBtn'), 'Logout', async () => {
+  await safeSignOut();
+  setErr(''); setNote(''); $('lPass').value = ''; showResend(false);
+  go('login');
+});
+
+// ---- Change class (Settings -> Update) ----
+window.upd = () => act('switch', $('sBtn'), 'Switch Class', async () => {
+  const v = document.querySelector('input[name=c]:checked').value, u = auth.currentUser, e = $('sErr');
+  if(!u || !u.emailVerified){ go('login'); return; }
+  let old = '9'; try{ old = localStorage.getItem(clsKey(u.uid)) || '9'; }catch(_){}
+  if(old === v){ e.textContent = 'Aap pehle se Class ' + v + ' mein hain.'; return; }
+  const em = val('sEmail').trim().toLowerCase(), pw = val('sPass');
+  if(!em || !pw){ e.textContent = 'Gmail aur password dono likhein.'; return; }
+  if(em !== (u.email || '').toLowerCase()){ e.textContent = 'Wahi Gmail likhein jis se account bana hai.'; return; }
+  e.textContent = '';
+  try{ await withTimeout(reauthenticateWithCredential(u, EmailAuthProvider.credential(em, pw))); }
+  catch(err){ fail(e, err, 'switchClass'); return; }
+  if(curScreen() !== 'settings') return;   // back dabaya to switch cancel
+  try{ localStorage.setItem(clsKey(u.uid), v); }catch(_){}
+  applyClass(v);
+});
+
+// ---- Session handling ----
+let lastUid = null;
+onAuthStateChanged(auth, user => {
+  window.__authReady = true;
+  if(user && user.emailVerified){
+    if(lastUid === user.uid) return;       // already inside the app
+    lastUid = user.uid;
+    let cls = '9'; try{ cls = localStorage.getItem(clsKey(user.uid)) || '9'; }catch(_){}
+    $('uname').textContent = user.displayName || (user.email || '').split('@')[0];
+    const rad = document.querySelector('input[name=c][value="' + cls + '"]'); if(rad) rad.checked = true;
+    applyClass(cls);
+  }else{
+    lastUid = null;
+    const s = curScreen();
+    if(s !== 'login' && s !== 'register') go('login');
+  }
+}, err => { window.__authReady = true; go('login'); fail($('lErr'), err, 'authState'); });
+
+}
+</script>
+</body>
+</html>
